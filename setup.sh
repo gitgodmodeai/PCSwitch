@@ -592,6 +592,14 @@ main() {
   local zip_name="PCSwitchAgent-$ver-$rid.zip" sums
   sums="$tmp/SHA256SUMS-$ver.txt"
   download "$base/SHA256SUMS-$ver.txt" "$sums" || die "release $ver was not found ($base)."
+  # a release without an Apple silicon build: the Intel one runs through Rosetta 2
+  if [ "$rid" = osx-arm64 ] && ! grep -qF " $zip_name" "$sums"; then
+    arch -x86_64 /usr/bin/true 2>/dev/null \
+      || die "PCSwitch $ver has no Apple silicon build; its Intel build needs Rosetta 2. Install it with: softwareupdate --install-rosetta --agree-to-license, then run setup again."
+    info "PCSwitch $ver has no Apple silicon build: installing the Intel build, which runs through Rosetta 2."
+    rid=osx-x64
+    zip_name="PCSwitchAgent-$ver-$rid.zip"
+  fi
   info "$zip_name (about 45 MB) ..."
   download "$base/$zip_name" "$tmp/$zip_name" || die "the download failed: $base/$zip_name"
   check_sum "$tmp/$zip_name" "$sums" || die "the agent download could not be verified. Nothing was installed."
