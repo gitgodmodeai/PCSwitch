@@ -6,7 +6,7 @@
     "architecture": {
         "64bit": {
             "url": "https://github.com/gitgodmodeai/PCSwitch/releases/download/v0.11.6/PCSwitchAgent-0.11.6-win-x64.zip",
-            "hash": ""
+            "hash": "0268d44eb56edb12f47df63be73c1c7899768d4600a862d37fbe3ec6d97be586"
         }
     },
     "bin": "PCSwitchAgent.exe",
