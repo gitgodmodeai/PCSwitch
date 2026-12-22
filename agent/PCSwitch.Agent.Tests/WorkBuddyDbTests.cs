@@ -136,7 +136,9 @@ public sealed class WorkBuddyDbTests : IDisposable
         {
             con.Open();
             using var cmd = con.CreateCommand();
-            cmd.CommandText = "INSERT INTO sessions(id) VALUES('a-longer-row');";
+            // 64 KB, past the free space of the first pages: the file length changes even when the write lands in the
+            // same tick of the file clock (a short row fit in the page and flaked on a fast runner)
+            cmd.CommandText = "INSERT INTO sessions(id) VALUES(hex(randomblob(32768)));";
             cmd.ExecuteNonQuery();
         }
         Assert.NotEqual(first, WorkBuddyDb.Stamp(_home));
