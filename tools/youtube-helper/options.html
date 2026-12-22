@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>PCSwitch YouTube helper</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 560px; margin: 32px auto; padding: 0 16px; color: #222; }
+    input { width: 100%; box-sizing: border-box; padding: 8px; font: inherit; }
+    button { margin-top: 12px; padding: 8px 14px; font: inherit; cursor: pointer; }
+    .hint { color: #555; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <h1>PCSwitch YouTube helper</h1>
+  <p class="hint">Paste the helper key from PCSwitch Settings (Now playing › Play in the open YouTube tab › Make a helper key). The key stays in this browser only.</p>
+  <label for="key">Helper key</label>
+  <input id="key" type="password" autocomplete="off" spellcheck="false">
+  <button id="save">Save</button>
+  <p class="hint" id="status"></p>
+  <script src="options.js"></script>
+</body>
+</html>

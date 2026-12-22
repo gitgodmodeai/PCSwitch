@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security issue
+    url: https://github.com/gitgodmodeai/PCSwitch/security/advisories/new
+    about: Please report vulnerabilities privately (see SECURITY.md).
+  - name: Try the live demo
+    url: https://gitgodmodeai.github.io/pcswitch/
+    about: The real panel and layout editor in your browser, with made-up data.

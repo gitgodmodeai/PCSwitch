@@ -1,0 +1,27 @@
+{
+    "version": "0.11.6",
+    "description": "Turn an old Android phone into a desk panel for your computer.",
+    "homepage": "https://github.com/gitgodmodeai/PCSwitch",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/gitgodmodeai/PCSwitch/releases/download/v0.11.6/PCSwitchAgent-0.11.6-win-x64.zip",
+            "hash": ""
+        }
+    },
+    "bin": "PCSwitchAgent.exe",
+    "shortcuts": [
+        [
+            "PCSwitchAgent.exe",
+            "PCSwitch"
+        ]
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/gitgodmodeai/PCSwitch/releases/download/v$version/PCSwitchAgent-$version-win-x64.zip"
+            }
+        }
+    }
+}

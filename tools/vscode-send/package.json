@@ -1,0 +1,19 @@
+{
+  "name": "pcswitch-send",
+  "displayName": "PCSwitch send",
+  "description": "Lets the PCSwitch phone panel send a message into this VS Code window's Copilot Chat.",
+  "version": "0.1.0",
+  "publisher": "local",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "scripts": {
+    "test": "node --test test.js"
+  }
+}

@@ -1,0 +1,90 @@
+name: PCSwitch
+
+options:
+  bundleIdPrefix: io.github.gitgodmodeai.pcswitch
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+packages:
+  PCSwitchKit:
+    path: PCSwitchKit
+
+targets:
+  PCSwitch:
+    type: application
+    platform: iOS
+    sources:
+      - path: PCSwitch
+        excludes:
+          - "Resources/PanelShim.js"
+      - path: PCSwitch/Resources/PanelShim.js
+        buildPhase: resources
+    dependencies:
+      - package: PCSwitchKit
+        product: PCSwitchKit
+    info:
+      path: Support/Info.plist
+      properties:
+        CFBundleDisplayName: PCSwitch
+        CFBundleShortVersionString: "0.1.0"
+        CFBundleVersion: "1"
+        CFBundleURLTypes:
+          - CFBundleURLName: io.github.gitgodmodeai.pcswitch
+            CFBundleTypeRole: Editor
+            CFBundleURLSchemes:
+              - pcswitch
+        LSRequiresIPhoneOS: true
+        UILaunchScreen: {}
+        UIRequiresFullScreen: true
+        UIStatusBarHidden: true
+        UIViewControllerBasedStatusBarAppearance: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSCameraUsageDescription: PCSwitch scans the pairing QR code that your desktop agent shows.
+        NSLocalNetworkUsageDescription: PCSwitch connects to your paired computer on the local network or Tailscale.
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.gitgodmodeai.pcswitch.ios
+        PRODUCT_NAME: PCSwitch
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_STYLE: Automatic
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        # The panel is copied from the Android app's assets, outside this project directory.
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+    postBuildScripts:
+      - name: Copy the PCSwitch web panel
+        basedOnDependencyAnalysis: false
+        script: |
+          set -eu
+          panel_src="${SRCROOT}/../../android/app/src/main/assets/www"
+          resources_dir="${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}"
+          if [ ! -f "${panel_src}/index.html" ]; then
+            echo "error: the PCSwitch panel is missing at ${panel_src}" >&2
+            exit 1
+          fi
+          mkdir -p "${resources_dir}/www"
+          /usr/bin/rsync -a --delete --exclude '.DS_Store' "${panel_src}/" "${resources_dir}/www/"
+
+schemes:
+  PCSwitch:
+    build:
+      targets:
+        PCSwitch: all
+    run:
+      config: Debug
+    archive:
+      config: Release
