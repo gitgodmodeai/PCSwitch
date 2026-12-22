@@ -59,3 +59,7 @@ tools/ui-tests/test-results/
 # Python bytecode
 __pycache__/
 *.pyc
+# shipped text files that *.txt above would drop
+!agent/PCSwitch.Agent/THIRD-PARTY-NOTICES.txt
+!android/app/src/main/assets/www/fonts/OFL-*.txt
+!extras/**/*.txt
