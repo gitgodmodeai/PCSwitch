@@ -48,6 +48,11 @@ Windows, Linux and macOS. No root, PCSwitch account or cloud service required.</
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
 </p>
 
+<p align="center">
+  <img src="docs/images/panel-home.png" width="49%" alt="Home page: clock, weather, music player and CPU, GPU, RAM and network gauges">
+  <img src="docs/images/panel-sessions.png" width="49%" alt="AI coding sessions and GitHub review requests and pull requests">
+</p>
+
 
 PCSwitch pairs a full-screen **Android app** with a small **desktop agent**. Build your panel in a browser-based
 visual editor: **165 widgets**, **34 templates**, multiple pages and a live preview. Connect several phones with
