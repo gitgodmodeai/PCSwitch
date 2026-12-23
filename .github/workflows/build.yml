@@ -1,9 +1,12 @@
 name: build
 
 on:
+  # text and screenshots only: no build (the release calls this workflow and runs every check, README counts included)
   push:
     branches: [main]
+    paths-ignore: ['**.md', 'docs/images/**']
   pull_request:
+    paths-ignore: ['**.md', 'docs/images/**']
   workflow_dispatch:
   workflow_call:
 
